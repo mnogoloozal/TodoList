@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TodoList.MainPage"
+             x:Name="RootPage"
+             Title="Список задач"
+             BackgroundColor="White">
+    <Grid Padding="16" RowDefinitions="Auto,*" RowSpacing="14">
+        <Grid Grid.Row="0" ColumnDefinitions="*,56" ColumnSpacing="10">
+            <Entry Grid.Column="0"
+                   Text="{Binding NewTaskTitle}"
+                   Placeholder="Заголовок задачи"
+                   TextColor="Black"
+                   PlaceholderColor="Gray"
+                   BackgroundColor="#F2F2F2"
+                   VerticalOptions="Center"
+                   ReturnCommand="{Binding AddTaskCommand}" />
+            <Button Grid.Column="1"
+                    Text="+"
+                    FontSize="30"
+                    FontAttributes="Bold"
+                    BackgroundColor="#DDDDDD"
+                    TextColor="Black"
+                    CornerRadius="28"
+                    Padding="0"
+                    Command="{Binding AddTaskCommand}" />
+        </Grid>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Tasks}" SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Label Text="Список задач пуст"
+                       TextColor="Gray"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Start"
+                       Margin="0,20,0,0" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="38,*,48" Padding="0,7" ColumnSpacing="5">
+                        <CheckBox Grid.Column="0"
+                                  IsChecked="{Binding IsCompleted}"
+                                  Color="Green"
+                                  VerticalOptions="Center" />
+                        <Label Grid.Column="1"
+                               Text="{Binding Title}"
+                               TextColor="Black"
+                               FontSize="16"
+                               VerticalOptions="Center">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label"
+                                             Binding="{Binding IsCompleted}"
+                                             Value="True">
+                                    <Setter Property="TextDecorations" Value="Strikethrough" />
+                                    <Setter Property="TextColor" Value="Gray" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                        <Button Grid.Column="2"
+                                Text="🗑"
+                                FontSize="20"
+                                BackgroundColor="Transparent"
+                                TextColor="Black"
+                                Padding="4"
+                                Command="{Binding Source={x:Reference RootPage}, Path=BindingContext.DeleteTaskCommand}"
+                                CommandParameter="{Binding .}" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
